@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rota-Boy 2.0 | Otimizador de Entregas</title>
+    <meta name="description" content="Otimize suas rotas de entrega com Rota-Boy 2.0. Insira múltiplos endereços e calcule o trajeto mais eficiente.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Leaflet Routing Machine CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+    <!-- Leaflet Control Geocoder CSS (for address search) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for Inputs -->
+        <aside class="sidebar glass">
+            <header>
+                <div class="logo">
+                     <span class="logo-icon">🚚</span>
+                     <h1>Rota-Boy <span>2.0</span></h1>
+                </div>
+                <p>Otimize suas entregas em segundos</p>
+            </header>
+
+            <div class="route-builder">
+                <h3>Sua Rota</h3>
+                <div id="stops-container" class="stops-list">
+                    <!-- Dynamic stop inputs will go here -->
+                </div>
+                
+                <button id="add-stop-btn" class="btn-secondary">
+                    <span class="icon">+</span> Adicionar Parada
+                </button>
+
+                <div class="actions">
+                    <button id="calculate-btn" class="btn-primary">
+                        Calcular Melhor Rota
+                    </button>
+                    <button id="clear-btn" class="btn-ghost">
+                        Limpar Tudo
+                    </button>
+                </div>
+            </div>
+
+            <div id="route-summary" class="route-info glass hidden">
+                 <h4>Resumo da Viagem</h4>
+                 <div class="stats-grid">
+                     <div class="stat-card">
+                         <span class="label">Distância</span>
+                         <span id="total-distance" class="value">0 km</span>
+                     </div>
+                     <div class="stat-card">
+                         <span class="label">Tempo Est.</span>
+                         <span id="total-time" class="value">0 min</span>
+                     </div>
+                 </div>
+                 <div id="itinerary" class="itinerary-list">
+                     <!-- Route steps will go here -->
+                 </div>
+            </div>
+        </aside>
+
+        <!-- Map Main Section -->
+        <main class="map-section">
+            <div id="map"></div>
+            
+            <!-- Toast notification for feedback -->
+            <div id="toast" class="toast hidden"></div>
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Leaflet Routing Machine JS -->
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+    <!-- Leaflet Control Geocoder JS -->
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+    
+    <script src="script.js"></script>
+</body>
+</html>
