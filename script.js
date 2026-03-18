@@ -8,12 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const toast = document.getElementById('toast');
     const totalDistanceEl = document.getElementById('total-distance');
     const totalTimeEl = document.getElementById('total-time');
+    const googleMapsBtn = document.getElementById('google-maps-btn');
 
     // State
     let stopCount = 0;
     let map;
     let routingControl;
     let userLocation = null;
+    let lastWaypoints = [];
 
     // Initialize Map
     function initMap() {
@@ -235,6 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             // Optimize the order of the remaining points based on the start
             const optimizedPoints = optimizeRoute(startPoint, otherPoints);
+            lastWaypoints = optimizedPoints;
 
             if (routingControl) map.removeControl(routingControl);
 
@@ -265,6 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 totalDistanceEl.innerText = (summary.totalDistance / 1000).toFixed(2) + ' km';
                 totalTimeEl.innerText = Math.round(summary.totalTime / 60) + ' min';
                 routeSummary.classList.remove('hidden');
+                googleMapsBtn.classList.remove('hidden');
                 showToast('Melhor rota calculada!');
             }).addTo(map);
 
@@ -274,6 +278,22 @@ document.addEventListener('DOMContentLoaded', () => {
         } finally {
             resetBtnState();
         }
+    }
+
+    function openInGoogleMaps() {
+        if (!lastWaypoints || lastWaypoints.length < 2) return;
+
+        const origin = `${lastWaypoints[0].lat},${lastWaypoints[0].lng}`;
+        const destination = `${lastWaypoints[lastWaypoints.length - 1].lat},${lastWaypoints[lastWaypoints.length - 1].lng}`;
+        
+        let waypoints = "";
+        if (lastWaypoints.length > 2) {
+            const intermediate = lastWaypoints.slice(1, -1);
+            waypoints = intermediate.map(w => `${w.lat},${w.lng}`).join('|');
+        }
+
+        const url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}&waypoints=${encodeURIComponent(waypoints)}&travelmode=driving`;
+        window.open(url, '_blank');
     }
 
     function resetBtnState() {
@@ -291,12 +311,15 @@ document.addEventListener('DOMContentLoaded', () => {
             routingControl = null;
         }
         routeSummary.classList.add('hidden');
+        googleMapsBtn.classList.add('hidden');
+        lastWaypoints = [];
         if (userLocation) map.setView(userLocation, 15);
     }
 
     addStopBtn.addEventListener('click', addStop);
     calculateBtn.addEventListener('click', calculateRoute);
     clearBtn.addEventListener('click', clearInputs);
+    googleMapsBtn.addEventListener('click', openInGoogleMaps);
     
     stopsContainer.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') calculateRoute();

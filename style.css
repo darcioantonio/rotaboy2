@@ -226,6 +226,24 @@ button {
     box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
 }
 
+.btn-accent {
+    background: var(--secondary);
+    color: white;
+    border: none;
+    padding: 1.1rem;
+    border-radius: var(--radius-md);
+    width: 100%;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+}
+
+.btn-accent:hover {
+    background: var(--secondary);
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+}
+
 .btn-secondary {
     background: transparent;
     border: 1.5px dashed var(--text-secondary);
